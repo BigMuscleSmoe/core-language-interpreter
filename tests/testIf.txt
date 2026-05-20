@@ -1,0 +1,8 @@
+program
+int A;
+begin
+    read A;
+    if (A > 0) then
+        write A;
+    end;
+end

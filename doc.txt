@@ -1,0 +1,110 @@
+Steven Zhang, This project is written in Java
+
+This project implements a complete interpreter for the Core 
+programming language defined in the course specification. 
+The interpreter consists of four major components:
+
+Tokenizer (ScannerCore) – Converts raw input text into a 
+stream of numeric token codes (1–34).
+
+Parser – Builds an abstract syntax tree (AST) 
+based on the Core BNF grammar.
+
+Pretty-Printer – Outputs the parsed Core program 
+in a clean, indented format.
+
+Executor – Evaluates statements, expressions, conditions, and handles 
+runtime behavior such as variable storage, reading input data, 
+and writing output.
+
+
+
+
+USER MANUAL is in the README.md
+Testing was done by the testing file (self made files and teacher give files)
+I dont know about any error or missing features 
+However,
+-If the parse tree is not complete there will not be pretty-print (Error during parse)
+-Undeclared variable = parse-time error = NO pretty-print.
+-All other runtime errors DO pretty-print first. (During execution)
+
+
+
+
+Overall Design 
+
+CoreTokenizer.java (Scanner Driver)
+CoreTokenizer contains the main() method used to test the standalone scanner.
+The purpose of CoreTokenizer is strictly to demonstrate tokenization 
+and is reused by the interpreter.
+
+ScannerCore (Static Nested Class)
+CoreTokenizer (Main class)
+    -accepts filename
+    - creates instance of ScannerCore
+    -call getToken()
+ScannerCore (Static nested class)
+    - reading file line by line
+Token Inner Class
+    -A simple private data structure storing two fields:
+    -code (1-34)
+    -lexeme (IDS and integers)
+Data Structures Used
+    -Hashmap
+    -ArrayList
+    -BufferReader
+
+Parser Component (Parser.java and AST Classes)
+
+The parser consumes tokens from ScannerCore using:
+Parser.currentToken()
+Parser.expect(Core.X)
+Parser.skipToken()
+
+It builds an abstract syntax tree, where each non-terminal in the grammar 
+(e.g., <prog>, <decl>, <stmt>) is represented by a dedicated Java class.
+
+Each AST node implements:
+parse() — builds the subtree for that grammar rule
+print(int indent) — pretty-prints the subtree
+exec() — executes the semantics of that subtree
+
+The parser also performs semantic checks, including:
+Multiple variable declaration errors
+Undeclared variable usage
+Ensuring the entire input is consumed cleanly
+
+Execution Environment (Id, DataReader, DataEnv)
+
+The project uses a global symbol table to track declared variables:
+The Id class stores:
+identifier name
+value
+initialization flag
+The symbol table is represented by a static array Id.elds (as required by the assignment).
+
+Execution responsibilities include:
+Assignments (id = exp;)
+Reading input (read idlist;) via DataReader
+Writing output (write idlist;)
+Evaluating expressions and boolean conditions
+Catching runtime errors:
+using uninitialized variables
+running out of input data during read
+All output is printed to standard output.
+
+Main Interpreter (Main.java)
+This class runs the full interpreter, not just the tokenizer.
+Workflow:
+Read program file.
+Construct CoreTokenizer.ScannerCore.
+Initialize Parser with the scanner.
+Parse the full program into a Prog node.
+Pretty-print the program.
+Load input data file.
+Execute the program via Prog.exec().
+
+Tokenizer: Converts raw text into tokens
+Parser: Builds AST and enforces grammar
+Pretty-Printer: Reconstructs clean readable code
+Executor: Runs the Core program with full semantics

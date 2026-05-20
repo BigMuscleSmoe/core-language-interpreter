@@ -1,0 +1,6 @@
+program
+int X, Y;
+begin
+    read X;
+    read Y;
+end

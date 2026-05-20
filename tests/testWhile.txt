@@ -1,0 +1,9 @@
+program
+int N;
+begin
+    read N;
+    while (N > 0) loop
+        write N;
+        N = N - 1;
+    end;
+end

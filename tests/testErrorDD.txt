@@ -1,0 +1,29 @@
+program
+int A, A;
+begin
+    A = 5;
+    write A;
+end
+
+program
+int X, Y;
+int Z, X;
+begin
+    X = 10;
+    write X;
+end
+
+program
+int B, C, D;
+int E, F, C;
+begin
+    write B;
+end
+
+program
+int M, N;
+int O;
+int M, P;   // duplicate here
+begin
+    write M;
+end

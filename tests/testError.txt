@@ -1,0 +1,5 @@
+program
+int A;
+begin
+    B = 5;
+end
